@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">{{ site.title }}</a>
+    <nav aria-label="Main">
+      <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Animations</a>
+      <a href="/about/" {% if page.url == "/about/" %}aria-current="page"{% endif %}>About</a>
+      <a href="{{ site.repo }}">Code on GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by {{ site.byline }}. Code is free to copy under the
+      <a href="{{ site.repo }}/blob/main/LICENSE">MIT licence</a>.</p>
+    <p>No cookies, no tracking, nothing loaded from other sites.
+      <a href="/about/">About this project</a></p>
+  </footer>
+  <script src="/assets/js/page.js"></script>
+</body>
+</html>

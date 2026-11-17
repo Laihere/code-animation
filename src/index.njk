@@ -1,0 +1,29 @@
+---
+layout: base.njk
+---
+<section class="hero">
+  <h1>Code Animation</h1>
+  <p class="lead">Small animations written from scratch in code, one scene at a time, in more than
+    one language. Each one runs live in your browser, with every line of code shown underneath.
+    Copy it, change it, make it yours.</p>
+</section>
+
+<ul class="cards">
+  {%- for a in collections.animations %}
+  <li class="card {{ a.data.status }}">
+    <div class="poster" style="background: {{ a.data.poster }}" aria-hidden="true"></div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="badge">{% if a.data.status == "live" %}Live{% else %}Coming soon{% endif %}</span>
+        {{ a.data.difficulty }}
+      </p>
+      <h2>
+        {%- if a.data.status == "live" %}<a href="{{ a.url }}">{{ a.data.title }}</a>
+        {%- else %}{{ a.data.title }}{% endif -%}
+      </h2>
+      <p>{{ a.data.description }}</p>
+      <p class="langs">{% for l in a.data.languages %}<span>{{ l }}</span>{% endfor %}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>

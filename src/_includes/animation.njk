@@ -1,0 +1,47 @@
+---
+layout: base.njk
+---
+<article class="animation">
+  <p class="crumb"><a href="/">Animations</a> › {{ title }}</p>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ description }}</p>
+  <p class="meta">{{ difficulty }} · {{ languages | join(", ") }}</p>
+
+  <figure class="stage">
+    {# The sketch draws on this canvas. aria-label describes the picture for screen readers. #}
+    <canvas class="art" aria-label="{{ alt }}" role="img"></canvas>
+    <figcaption>
+      <button type="button" class="button" data-play>Pause</button>
+      <span class="hint">Animation is paused if your device asks for reduced motion.</span>
+    </figcaption>
+  </figure>
+
+  <section class="learn">
+    <h2>What this one teaches</h2>
+    <ul>{% for item in learn %}<li>{{ item }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    {{ content | safe }}
+  </section>
+
+  <section class="code">
+    <h2>The code</h2>
+    <div class="code-bar">
+      <span class="file">{{ sketch | replace("animations/", "") }}</span>
+      <span class="actions">
+        <button type="button" class="button" data-copy="source">Copy code</button>
+        <a class="button" href="/{{ sketch }}" download>Download</a>
+      </span>
+    </div>
+    <pre class="source"><code id="source">{{ sketch | source | escape }}</code></pre>
+
+    <h3>Use it yourself</h3>
+    <p>Save the code as <code>sketch.js</code>, then put this HTML file next to it and open it in a browser:</p>
+    <pre class="source"><code>{{ standalone | escape }}</code></pre>
+    <p class="small">MIT licence: free to copy, change and share, as long as the copyright line stays in the file.</p>
+  </section>
+</article>
+
+<script src="/{{ sketch }}"></script>

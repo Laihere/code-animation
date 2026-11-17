@@ -1,0 +1,16 @@
+{
+  "name": "code-animation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live code animations written from scratch, in several languages",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6"
+  }
+}
