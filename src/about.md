@@ -7,9 +7,9 @@ permalink: /about/
 
 # About this project
 
-I'm {{ site.author }}, a Computer Science graduate getting back into coding. This site is where
-I learn animation in code: five small scenes first (a sunset, a sunrise, a night sky, a falling
-star and ink-style mountains), and then animations of my own design.
+I'm {{ site.author }}, and this site is my playground for learning animation through code. It
+starts with five small scenes (a sunset, a sunrise, a night sky, a falling star and ink-style
+mountains), and then moves on to animations of my own design.
 
 Each animation is written from scratch, kept to one file, and explained line by line, so it can
 be read as a short lesson as well as watched.
